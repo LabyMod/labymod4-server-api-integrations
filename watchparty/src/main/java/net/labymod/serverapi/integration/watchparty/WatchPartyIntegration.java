@@ -33,6 +33,8 @@ import net.labymod.serverapi.core.integration.LabyModIntegrationPlayer;
 import net.labymod.serverapi.core.integration.LabyModProtocolIntegration;
 import net.labymod.serverapi.integration.watchparty.packets.ClockSyncRequestPacket;
 import net.labymod.serverapi.integration.watchparty.packets.ClockSyncResponsePacket;
+import net.labymod.serverapi.integration.watchparty.packets.MediaLookupRequestPacket;
+import net.labymod.serverapi.integration.watchparty.packets.MediaLookupResultPacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenPreloadPacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenRemovePacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenReportPacket;
@@ -81,6 +83,8 @@ public class WatchPartyIntegration implements LabyModProtocolIntegration {
     this.addonProtocol.registerPacket(4, ClockSyncResponsePacket.class, Direction.CLIENTBOUND);
     this.addonProtocol.registerPacket(5, ClockSyncRequestPacket.class, Direction.SERVERBOUND);
     this.addonProtocol.registerPacket(6, ScreenReportPacket.class, Direction.SERVERBOUND);
+    this.addonProtocol.registerPacket(7, MediaLookupRequestPacket.class, Direction.CLIENTBOUND);
+    this.addonProtocol.registerPacket(8, MediaLookupResultPacket.class, Direction.SERVERBOUND);
 
     protocolService.registry().registerProtocol(this.addonProtocol);
   }

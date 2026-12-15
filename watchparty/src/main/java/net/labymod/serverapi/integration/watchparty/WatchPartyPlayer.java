@@ -27,6 +27,8 @@ package net.labymod.serverapi.integration.watchparty;
 import net.labymod.serverapi.core.AddonProtocol;
 import net.labymod.serverapi.core.integration.LabyModIntegrationPlayer;
 import net.labymod.serverapi.integration.watchparty.model.ScreenState;
+import net.labymod.serverapi.integration.watchparty.packets.MediaLookupRequestPacket;
+import net.labymod.serverapi.integration.watchparty.packets.MediaLookupResultPacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenPreloadPacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenRemovePacket;
 import net.labymod.serverapi.integration.watchparty.packets.ScreenStatePacket;
@@ -81,6 +83,14 @@ public class WatchPartyPlayer implements LabyModIntegrationPlayer {
         this.uniqueId,
         new ScreenVolumePacket(screenId, decibel, relative)
     );
+  }
+
+  /**
+   * Asks the client to look up the title and length of the media. The client answers with a
+   * {@link MediaLookupResultPacket} carrying the same request id.
+   */
+  public void lookupMedia(int requestId, @NotNull String url) {
+    this.addonProtocol.sendPacket(this.uniqueId, new MediaLookupRequestPacket(requestId, url));
   }
 
   public @NotNull UUID getUniqueId() {
